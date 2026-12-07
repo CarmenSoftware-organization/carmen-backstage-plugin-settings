@@ -1,4 +1,4 @@
-# backstage-plugin-settings
+# carmen-backstage-plugin-settings
 
 Settings plugin for [Carmen Blue Backstage](https://github.com/CarmenSoftware-organization/carmen-backstage).
 
@@ -8,7 +8,7 @@ registers `plugin.ts` in `src/plugins/registry.ts`.
 ## Install in the host
 
 ```bash
-git submodule add https://github.com/CarmenSoftware-organization/backstage-plugin-settings.git src/plugins/settings
+git submodule add https://github.com/CarmenSoftware-organization/carmen-backstage-plugin-settings.git src/plugins/settings
 ```
 
 The mount path must be exactly `src/plugins/settings`: the plugin imports core
