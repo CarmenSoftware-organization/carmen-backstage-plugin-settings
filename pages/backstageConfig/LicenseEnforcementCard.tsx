@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { toast } from 'sonner';
-import { Badge } from '../../components/ui/badge';
-import { ConfirmDialog } from '../../components/ui/confirm-dialog';
+import { Badge } from '../../../../components/ui/badge';
+import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
 import { ConfigCardShell, ConfigField } from './ConfigCardShell';
-import backstageConfigService from '../../services/backstageConfigService';
-import { parseApiError } from '../../utils/errorParser';
-import type { LicenseConfig, BackstageConfig } from '../../types';
-import { useI18n } from '../../hooks/useI18n';
+import backstageConfigService from '../../../../services/backstageConfigService';
+import { parseApiError } from '../../../../utils/errorParser';
+import type { LicenseConfig, BackstageConfig } from '../../../../types';
+import { useI18n } from '../../../../hooks/useI18n';
 
 interface LicenseEnforcementCardProps {
   config: BackstageConfig | null;

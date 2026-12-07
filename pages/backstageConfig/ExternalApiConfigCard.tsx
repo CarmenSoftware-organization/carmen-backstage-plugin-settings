@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { toast } from 'sonner';
-import { Input } from '../../components/ui/input';
+import { Input } from '../../../../components/ui/input';
 import { ConfigCardShell, ConfigField } from './ConfigCardShell';
-import backstageConfigService from '../../services/backstageConfigService';
-import { parseApiError } from '../../utils/errorParser';
-import type { ExternalApiConfig, BackstageConfig } from '../../types';
-import { useI18n } from '../../hooks/useI18n';
+import backstageConfigService from '../../../../services/backstageConfigService';
+import { parseApiError } from '../../../../utils/errorParser';
+import type { ExternalApiConfig, BackstageConfig } from '../../../../types';
+import { useI18n } from '../../../../hooks/useI18n';
 
 interface ExternalApiConfigCardProps {
   /** คีย์ใน tb_backstage_config เช่น `external_api` */

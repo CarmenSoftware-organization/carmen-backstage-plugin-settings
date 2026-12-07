@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { toast } from 'sonner';
-import { Badge } from '../../components/ui/badge';
+import { Badge } from '../../../../components/ui/badge';
 import { ConfigCardShell, ConfigField } from './ConfigCardShell';
-import backstageConfigService from '../../services/backstageConfigService';
-import { parseApiError } from '../../utils/errorParser';
-import type { GoogleSignInConfig, BackstageConfig } from '../../types';
-import { useI18n } from '../../hooks/useI18n';
+import backstageConfigService from '../../../../services/backstageConfigService';
+import { parseApiError } from '../../../../utils/errorParser';
+import type { GoogleSignInConfig, BackstageConfig } from '../../../../types';
+import { useI18n } from '../../../../hooks/useI18n';
 
 interface GoogleSignInConfigCardProps {
   config: BackstageConfig | null;
