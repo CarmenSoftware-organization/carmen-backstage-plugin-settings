@@ -19,10 +19,10 @@ const plugin: BackstagePlugin = {
     },
   ],
   nav: [
-    { path: '/backstage/configs', labelKey: 'nav.backstageConfig', icon: Settings, permission: 'backstage_config.read', groupKey: 'navGroup.backstage', feature: 'backstage_config', before: '/backstage/roles' },
+    { path: '/backstage/configs', labelKey: 'nav.backstageConfig', icon: Settings, permission: 'backstage_config.read', groupKey: 'navGroup.backstage', feature: 'backstage_config', order: 10 },
   ],
   features: [
-    { key: 'backstage_config', labelKey: 'nav.backstageConfig', groupKey: 'navGroup.backstage', defaultState: 'active', before: 'backstage_roles' },
+    { key: 'backstage_config', labelKey: 'nav.backstageConfig', groupKey: 'navGroup.backstage', defaultState: 'active', order: 10 },
   ],
 };
 
