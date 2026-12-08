@@ -1,12 +1,25 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
-import { Card, CardContent } from '../../../components/ui/card';
-import { Badge } from '../../../components/ui/badge';
-import { Skeleton } from '../../../components/ui/skeleton';
-import { FetchErrorState } from '../../../components/FetchErrorState';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
-import { AuditMeta } from '../../../components/AuditMeta';
+import {
+  Layout,
+  PageHeader,
+  Card,
+  CardContent,
+  Badge,
+  Skeleton,
+  FetchErrorState,
+  DevDebugSheet,
+  AuditMeta,
+  Feature,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useAuth, useUnsavedChanges, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { backstageConfigService } from '@carmen/backstage-plugin-sdk/api';
+import { getErrorDetail, normalizeAudit, latestActor } from '@carmen/backstage-plugin-sdk/utils';
+import type {
+  LicenseConfig,
+  NotificationEmailConfig,
+  BackstageConfig,
+  BackstageMigrationConfig,
+} from '@carmen/backstage-plugin-sdk/types';
 import { InvitationConfigCard } from './backstageConfig/InvitationConfigCard';
 import { InvitationLimitsCard } from './backstageConfig/InvitationLimitsCard';
 import { SignupConfigCard } from './backstageConfig/SignupConfigCard';
@@ -19,19 +32,6 @@ import { BackstageMigrationConfigCard } from './backstageConfig/BackstageMigrati
 import { GoogleSignInConfigCard } from './backstageConfig/GoogleSignInConfigCard';
 import { StorageQuotaConfigCard } from './backstageConfig/StorageQuotaConfigCard';
 import { AiCreditConfigCard } from './backstageConfig/AiCreditConfigCard';
-import Feature from '../../../components/Feature';
-import backstageConfigService from '../../../services/backstageConfigService';
-import { useAuth } from '../../../context/AuthContext';
-import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges';
-import { getErrorDetail } from '../../../utils/errorParser';
-import { normalizeAudit, latestActor } from '../../../utils/audit';
-import type {
-  LicenseConfig,
-  NotificationEmailConfig,
-  BackstageConfig,
-  BackstageMigrationConfig,
-} from '../../../types';
-import { useI18n } from '../../../hooks/useI18n';
 
 /** การ์ดหนึ่งใบในหน้านี้ — ไม่ใช่คีย์ของ config เพราะคีย์ `invitation` มีสองการ์ด */
 type CardId =

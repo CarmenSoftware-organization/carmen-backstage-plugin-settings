@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
 import { toast } from 'sonner';
-import { Badge } from '../../../../components/ui/badge';
-import { Input } from '../../../../components/ui/input';
-import { ChipInput } from '../../../../components/ui/chip-input';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
+import { Badge, Input, ChipInput, ConfirmDialog } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useDbQuotaOn } from '@carmen/backstage-plugin-sdk/hooks';
+import { backstageConfigService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  parseApiError,
+  BYTES_PER_GB,
+  bytesToGbInput,
+  formatBytes,
+  isValidQuotaInput,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { StorageQuotaConfig, BackstageConfig } from '@carmen/backstage-plugin-sdk/types';
 import { ConfigCardShell, ConfigField } from './ConfigCardShell';
-import backstageConfigService from '../../../../services/backstageConfigService';
-import { parseApiError } from '../../../../utils/errorParser';
-import { BYTES_PER_GB, bytesToGbInput, formatBytes, isValidQuotaInput } from '../../../../utils/storageQuota';
-import type { StorageQuotaConfig, BackstageConfig } from '../../../../types';
-import { useI18n } from '../../../../hooks/useI18n';
-import { useDbQuotaOn } from '../../../../hooks/useDbQuotaOn';
 
 interface StorageQuotaConfigCardProps {
   config: BackstageConfig | null;

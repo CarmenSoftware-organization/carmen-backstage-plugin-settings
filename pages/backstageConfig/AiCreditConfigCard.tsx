@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { toast } from 'sonner';
-import { Input } from '../../../../components/ui/input';
+import { Input } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { backstageConfigService } from '@carmen/backstage-plugin-sdk/api';
+import { parseApiError, validateField } from '@carmen/backstage-plugin-sdk/utils';
+import type { AiCreditConfig, BackstageConfig } from '@carmen/backstage-plugin-sdk/types';
 import { ConfigCardShell, ConfigField } from './ConfigCardShell';
-import backstageConfigService from '../../../../services/backstageConfigService';
-import { parseApiError } from '../../../../utils/errorParser';
-import { validateField } from '../../../../utils/validation';
-import type { AiCreditConfig, BackstageConfig } from '../../../../types';
-import { useI18n } from '../../../../hooks/useI18n';
 
 interface AiCreditConfigCardProps {
   config: BackstageConfig | null;

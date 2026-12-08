@@ -1,9 +1,14 @@
 import React from 'react';
 import { Loader2, Pencil, Save, X } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '../../../../components/ui/card';
-import { Button } from '../../../../components/ui/button';
-import { Label } from '../../../../components/ui/label';
-import { useI18n } from '../../../../hooks/useI18n';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Button,
+  Label,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
 
 interface ConfigCardShellProps {
   title: string;
