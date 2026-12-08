@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { toast } from 'sonner';
-import { Input } from '../../../../components/ui/input';
+import { Input } from '@carmen/backstage-plugin-sdk/ui';
+import { useExpiryThresholds, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { backstageConfigService } from '@carmen/backstage-plugin-sdk/api';
+import { parseApiError } from '@carmen/backstage-plugin-sdk/utils';
+import type { ExpiryThresholdsConfig, BackstageConfig } from '@carmen/backstage-plugin-sdk/types';
 import { ConfigCardShell, ConfigField } from './ConfigCardShell';
-import backstageConfigService from '../../../../services/backstageConfigService';
-import { parseApiError } from '../../../../utils/errorParser';
-import { useExpiryThresholds } from '../../../../context/ExpiryThresholdContext';
-import type { ExpiryThresholdsConfig, BackstageConfig } from '../../../../types';
-import { useI18n } from '../../../../hooks/useI18n';
 
 interface ExpiryThresholdsCardProps {
   config: BackstageConfig | null;

@@ -1,4 +1,4 @@
-import type { InvitationConfig } from '../../../../types';
+import type { InvitationConfig } from '@carmen/backstage-plugin-sdk/types';
 
 /**
  * ค่า default ของคีย์ `invitation` — ต้องเท่ากับ default ใน PLATFORM_CONFIG_REGISTRY ฝั่ง backend

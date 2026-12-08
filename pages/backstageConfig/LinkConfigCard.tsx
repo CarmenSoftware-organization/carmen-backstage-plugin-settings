@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { toast } from 'sonner';
-import { Input } from '../../../../components/ui/input';
+import { Input } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { backstageConfigService } from '@carmen/backstage-plugin-sdk/api';
+import { parseApiError } from '@carmen/backstage-plugin-sdk/utils';
+import type { LinkConfig, BackstageConfig } from '@carmen/backstage-plugin-sdk/types';
 import { ConfigCardShell, ConfigField } from './ConfigCardShell';
-import backstageConfigService from '../../../../services/backstageConfigService';
-import { parseApiError } from '../../../../utils/errorParser';
-import type { LinkConfig, BackstageConfig } from '../../../../types';
-import { useI18n } from '../../../../hooks/useI18n';
 
 interface LinkConfigCardProps {
   /** คีย์ใน tb_backstage_config เช่น `email_verification` หรือ `password_reset` */
